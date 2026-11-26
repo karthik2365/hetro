@@ -15,3 +15,5 @@ The user has requested that every completed update to this website be committed 
 The app allows only verified Google identities on the exact `anurag.edu.in` domain. Keep the database authorization boundary; the Google `hd` picker hint and browser checks are not sufficient. Google OAuth remains pending until the user configures their Supabase project and Google client. Never add a fake login to bypass this.
 
 The canonical GitHub repository is `https://github.com/karthik2365/hetro` on branch `main`. Preserve the repository's existing visibility. Use this repository for future updates, not a newly created repository. If using the GitHub connector to publish commits, fetch and reconcile the resulting remote branch before the next local change.
+
+The user explicitly authorized publishing this app's source code, tests, and setup guide to the PUBLIC `karthik2365/hetro` repository and pushing future updates there. This authorization does not include secrets or unrelated files.
