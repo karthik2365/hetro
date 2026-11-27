@@ -20,6 +20,8 @@ These two values are designed for the browser. Never put a `service_role`/secret
 
 Open the Supabase SQL Editor and run **all** of `supabase/migrations/001_campuspool.sql` once in your new project. It creates the tables, policies, signup hook, and functions. It is a migration, not an idempotent script to rerun repeatedly.
 
+If the SQL Editor reports `function "has_college_access" already exists`, stop rerunning the migration. It may already have succeeded on an earlier run. Check that `profiles`, `rides`, and `ride_requests` exist with RLS enabled, along with the functions and policies in the migration. An existing function alone does not prove the entire setup succeeded. Do not delete tables or disable RLS to resolve this error.
+
 In **Authentication → Hooks**, select the **Before User Created** Postgres hook and choose `public.before_user_created`. Save/enable it. This rejects new accounts outside the exact domain and rejects non-Google signup.
 
 In **Authentication → Sign In / Providers**, disable Email/password, Phone, Anonymous, and other providers. Keep only Google enabled once configured. Do not enable automatic identity-linking flows or add password login without reviewing the security model.
@@ -75,7 +77,7 @@ The example `24eg105p59@anurag.edu.in` is only a format example, not a pre-creat
 
 ## 6. Publish to Vercel and optionally connect GitHub
 
-1. Create a private GitHub repository and push this project. `.gitignore` excludes `.env.local`, build outputs, and dependencies.
+1. This project is already in the public repository https://github.com/karthik2365/hetro. Use that repository for updates. `.gitignore` excludes `.env.local`, build outputs, and dependencies.
 2. In Vercel, import that repository as a new Next.js project. Alternatively, deploy the folder with Vercel's official CLI.
 3. Use `npm run build`; the project is configured to export static pages to `out/`.
 4. Add the two public Supabase environment variables in Vercel's project settings for the desired environment.
